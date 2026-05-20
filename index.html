@@ -183,6 +183,39 @@
             border: 1px solid rgba(0, 212, 255, 0.3);
             backdrop-filter: blur(10px);
         }
+
+        /* AI Tagline Banner */
+        .ai-tagline-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(123, 47, 247, 0.15), rgba(0, 255, 136, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            backdrop-filter: blur(10px);
+            animation: taglineGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes taglineGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+            100% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.4), 0 0 60px rgba(123, 47, 247, 0.2); }
+        }
+        
+        /* Mobile Nav */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
         
         /* Mobile */
         @media (max-width: 768px) {
@@ -219,11 +252,36 @@
                 <a href="#services" class="text-sm text-gray-400 hover:text-primary transition-colors">Services</a>
                 <a href="#contact" class="text-sm text-gray-400 hover:text-primary transition-colors">Contact</a>
             </div>
-            <a href="https://upwork.com/freelancers/~019d85a2d8941b09ba" target="_blank" class="px-5 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary text-sm hover:bg-primary/20 transition-all">
-                Hire Me
-            </a>
+            <div class="flex items-center gap-4">
+                <a href="https://upwork.com/freelancers/~019d85a2d8941b09ba" target="_blank" class="hidden md:inline-flex px-5 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary text-sm hover:bg-primary/20 transition-all">
+                    Hire Me
+                </a>
+                <!-- Hamburger Button -->
+                <button class="hamburger md:hidden flex flex-col gap-1.5 p-2" id="hamburger-btn" aria-label="Toggle menu">
+                    <span class="hamburger-line w-6 h-0.5 bg-white"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white"></span>
+                    <span class="hamburger-line w-6 h-0.5 bg-white"></span>
+                </button>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed top-0 right-0 w-72 h-full bg-dark/95 backdrop-blur-xl z-[60] p-8 pt-20 flex flex-col gap-6" id="mobile-menu">
+        <button class="absolute top-6 right-6 text-white text-2xl" id="mobile-close-btn">&times;</button>
+        <a href="#about" class="mobile-nav-link text-lg text-gray-300 hover:text-primary transition-colors">About</a>
+        <a href="#ai-stack" class="mobile-nav-link text-lg text-gray-300 hover:text-primary transition-colors">AI Stack</a>
+        <a href="#experience" class="mobile-nav-link text-lg text-gray-300 hover:text-primary transition-colors">Work</a>
+        <a href="#services" class="mobile-nav-link text-lg text-gray-300 hover:text-primary transition-colors">Services</a>
+        <a href="#contact" class="mobile-nav-link text-lg text-gray-300 hover:text-primary transition-colors">Contact</a>
+        <div class="mt-auto">
+            <a href="https://upwork.com/freelancers/~019d85a2d8941b09ba" target="_blank" class="block text-center px-6 py-3 bg-primary text-dark font-semibold rounded-full">
+                Hire Me on Upwork
+            </a>
+        </div>
+    </div>
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-black/50 z-[55] hidden" id="mobile-overlay"></div>
 
     <!-- Hero Section -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -243,6 +301,15 @@
             <p class="text-base md:text-lg text-gray-500 mb-10 max-w-xl mx-auto">
                 5+ years turning ad spend into revenue and ideas into scalable systems.
             </p>
+
+            <!-- AI TAGLINE - PROMINENT -->
+            <div class="ai-tagline-banner inline-block px-6 py-4 rounded-2xl mb-10 max-w-2xl mx-auto">
+                <p class="text-sm md:text-base font-medium">
+                    <span class="gradient-text font-bold">This website was built entirely with AI.</span>
+                    <span class="text-gray-300"> Imagine what I'll build for your business.</span>
+                </p>
+            </div>
+
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="#experience" class="px-8 py-3 bg-primary text-dark font-semibold rounded-full hover:glow transition-all">
                     View Work
@@ -251,7 +318,7 @@
                     Hire Me on Upwork
                 </a>
             </div>
-            <div class="mt-20 scroll-arrow">
+            <div class="mt-16 md:mt-20 scroll-arrow">
                 <svg class="w-6 h-6 mx-auto text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                 </svg>
@@ -260,17 +327,17 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-32 px-6 relative">
+    <section id="about" class="py-20 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <!-- Left: 3D Element -->
                 <div class="reveal-scale" id="about-3d-container">
-                    <canvas id="about-canvas" class="w-full h-[400px] rounded-2xl"></canvas>
+                    <canvas id="about-canvas" class="w-full h-[300px] md:h-[400px] rounded-2xl"></canvas>
                 </div>
                 <!-- Right: Content -->
                 <div>
                     <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">About</span>
-                    <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-8 reveal">
+                    <h2 class="font-heading text-3xl md:text-5xl font-bold mt-4 mb-8 reveal">
                         The person<br>behind the work.
                     </h2>
                     <div class="space-y-6 text-gray-400 reveal">
@@ -296,21 +363,21 @@
             </div>
 
             <!-- Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 md:mt-24">
                 <div class="text-center reveal">
-                    <div class="font-heading text-5xl md:text-6xl font-bold gradient-text counter" data-target="5">0</div>
+                    <div class="font-heading text-4xl md:text-6xl font-bold gradient-text counter" data-target="5">0</div>
                     <div class="text-gray-500 mt-2 text-sm">Years Experience</div>
                 </div>
                 <div class="text-center reveal">
-                    <div class="font-heading text-5xl md:text-6xl font-bold gradient-text counter" data-target="18">0</div>
+                    <div class="font-heading text-4xl md:text-6xl font-bold gradient-text counter" data-target="18">0</div>
                     <div class="text-gray-500 mt-2 text-sm">Ad Accounts Managed</div>
                 </div>
                 <div class="text-center reveal">
-                    <div class="font-heading text-5xl md:text-6xl font-bold gradient-text counter" data-target="21">0</div>
+                    <div class="font-heading text-4xl md:text-6xl font-bold gradient-text counter" data-target="21">0</div>
                     <div class="text-gray-500 mt-2 text-sm">Branches Nationwide</div>
                 </div>
                 <div class="text-center reveal">
-                    <div class="font-heading text-5xl md:text-6xl font-bold gradient-text counter" data-target="30">0</div>
+                    <div class="font-heading text-4xl md:text-6xl font-bold gradient-text counter" data-target="30">0</div>
                     <div class="text-gray-500 mt-2 text-sm">Notable Clients</div>
                 </div>
             </div>
@@ -318,20 +385,20 @@
     </section>
 
     <!-- AI Stack Section -->
-    <section id="ai-stack" class="py-32 px-6 relative overflow-hidden">
+    <section id="ai-stack" class="py-20 md:py-32 px-6 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent"></div>
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-20">
+            <div class="text-center mb-12 md:mb-20">
                 <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">AI Stack</span>
-                <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mt-4 reveal">
                     The tools redefining<br>how I work.
                 </h2>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- n8n -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">⚡</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">n8n</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">⚡</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">n8n</h3>
                     <p class="text-primary text-sm mb-4">Workflow Automation</p>
                     <p class="text-gray-400 text-sm mb-4">Open-source workflow automation platform that connects APIs, databases, and marketing tools without heavy code.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -339,9 +406,9 @@
                     </div>
                 </div>
                 <!-- OpenClaw -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">🦞</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">OpenClaw</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">🦞</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">OpenClaw</h3>
                     <p class="text-primary text-sm mb-4">Personal AI Agent</p>
                     <p class="text-gray-400 text-sm mb-4">An open-source personal AI assistant that runs on your machine, connects to WhatsApp and Telegram, with persistent memory.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -349,9 +416,9 @@
                     </div>
                 </div>
                 <!-- Paperclip AI -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">📎</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">Paperclip AI</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">📎</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">Paperclip AI</h3>
                     <p class="text-primary text-sm mb-4">AI Agent Orchestration</p>
                     <p class="text-gray-400 text-sm mb-4">The human control plane for AI labor — an org chart for AI agents with budgets, goals, governance, and full audit trails.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -359,9 +426,9 @@
                     </div>
                 </div>
                 <!-- ElizaOS -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">🤖</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">ElizaOS</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">🤖</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">ElizaOS</h3>
                     <p class="text-primary text-sm mb-4">Agentic OS Framework</p>
                     <p class="text-gray-400 text-sm mb-4">An agentic operating system for building, orchestrating, and deploying autonomous AI agents across Discord, Telegram, X, and more.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -369,9 +436,9 @@
                     </div>
                 </div>
                 <!-- HeyGen + ElevenLabs -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">🎬</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">HeyGen + ElevenLabs</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">🎬</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">HeyGen + ElevenLabs</h3>
                     <p class="text-primary text-sm mb-4">AI Video & Voice</p>
                     <p class="text-gray-400 text-sm mb-4">AI-powered video avatar generation and ultra-realistic voice synthesis. Production-grade content at a fraction of the cost.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -379,9 +446,9 @@
                     </div>
                 </div>
                 <!-- Hermes Agent -->
-                <div class="tilt-card bg-surface rounded-2xl p-8 glow-hover reveal">
-                    <div class="text-4xl mb-4">🪽</div>
-                    <h3 class="font-heading text-xl font-bold mb-2">Hermes Agent</h3>
+                <div class="tilt-card bg-surface rounded-2xl p-6 md:p-8 glow-hover reveal">
+                    <div class="text-3xl md:text-4xl mb-4">🪽</div>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mb-2">Hermes Agent</h3>
                     <p class="text-primary text-sm mb-4">Persistent Personal Agent · Nous Research</p>
                     <p class="text-gray-400 text-sm mb-4">An open-source autonomous agent that lives on your server, builds its own skills, and remembers everything.</p>
                     <div class="border-t border-gray-800 pt-4">
@@ -393,11 +460,11 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-32 px-6 relative">
+    <section id="experience" class="py-20 md:py-32 px-6 relative">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-20">
+            <div class="text-center mb-12 md:mb-20">
                 <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">Experience</span>
-                <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mt-4 reveal">
                     Where I've been<br>doing the work.
                 </h2>
             </div>
@@ -406,14 +473,14 @@
                 <div class="timeline-line-fill" id="timeline-fill"></div>
                 
                 <!-- Job 1 -->
-                <div class="relative mb-16 reveal-left">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:text-right md:pr-12">
+                <div class="relative mb-12 md:mb-16 reveal-left">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-12 pl-12 md:pl-0">
                             <span class="text-primary text-sm font-semibold">Dec 2025 — Apr 2026</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Media Manager</h3>
-                            <p class="text-gray-400">Pathways Global Education · Full-time · On-site</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Media Manager</h3>
+                            <p class="text-gray-400 text-sm">Pathways Global Education · Full-time · On-site</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:pl-12">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:pl-12">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Managed digital marketing across 18+ ad accounts spanning 21 branches nationwide</li>
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Ran campaigns on Meta, Google, TikTok, and Snapchat with full-funnel strategy</li>
@@ -422,18 +489,18 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-primary rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 2 -->
-                <div class="relative mb-16 reveal-right">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:order-2 md:pl-12">
+                <div class="relative mb-12 md:mb-16 reveal-right">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:order-2 md:pl-12 pl-12 md:pl-12">
                             <span class="text-primary text-sm font-semibold">Jun 2025 — Jul 2025</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Digital Marketing Trainer & Developer</h3>
-                            <p class="text-gray-400">Hallmark Education Academy · Contract</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Digital Marketing Trainer & Developer</h3>
+                            <p class="text-gray-400 text-sm">Hallmark Education Academy · Contract</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:order-1 md:pr-12 md:text-right">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:order-1 md:pr-12 md:text-right">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Ran paid ad campaigns for course enrollments and lead generation</li>
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Taught students Shopify development and digital marketing fundamentals</li>
@@ -441,54 +508,54 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-secondary rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 3 -->
-                <div class="relative mb-16 reveal-left">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:text-right md:pr-12">
+                <div class="relative mb-12 md:mb-16 reveal-left">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-12 pl-12 md:pl-0">
                             <span class="text-primary text-sm font-semibold">Mar 2025 — Aug 2025</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Project Manager</h3>
-                            <p class="text-gray-400">Talkbridge Solutions · Contract · Remote</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Project Manager</h3>
+                            <p class="text-gray-400 text-sm">Talkbridge Solutions · Contract · Remote</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:pl-12">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:pl-12">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Managed Meta Ads clients, ensuring campaigns stayed optimized and on track</li>
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Coordinated between clients and internal team on reporting and delivery timelines</li>
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-accent rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 4 -->
-                <div class="relative mb-16 reveal-right">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:order-2 md:pl-12">
+                <div class="relative mb-12 md:mb-16 reveal-right">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:order-2 md:pl-12 pl-12 md:pl-12">
                             <span class="text-primary text-sm font-semibold">Nov 2024 — Dec 2024</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Campaign Manager</h3>
-                            <p class="text-gray-400">Canaros · Part-time · Remote</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Campaign Manager</h3>
+                            <p class="text-gray-400 text-sm">Canaros · Part-time · Remote</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:order-1 md:pr-12 md:text-right">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:order-1 md:pr-12 md:text-right">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Ran paid ad campaigns for a software company's active project portfolio</li>
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Handled campaign setup, audience targeting, and optimization across platforms</li>
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-primary rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 5 -->
-                <div class="relative mb-16 reveal-left">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:text-right md:pr-12">
+                <div class="relative mb-12 md:mb-16 reveal-left">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-12 pl-12 md:pl-0">
                             <span class="text-primary text-sm font-semibold">Jan 2024 — Oct 2024</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Teacher + Shopify Developer</h3>
-                            <p class="text-gray-400">Brakley Learning · Part-time · Hybrid</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Teacher + Shopify Developer</h3>
+                            <p class="text-gray-400 text-sm">Brakley Learning · Part-time · Hybrid</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:pl-12">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:pl-12">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Built e-commerce Shopify stores across multiple niches for clients</li>
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Taught students Shopify development and social media marketing</li>
@@ -496,36 +563,36 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-secondary rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 6 -->
-                <div class="relative mb-16 reveal-right">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:order-2 md:pl-12">
+                <div class="relative mb-12 md:mb-16 reveal-right">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:order-2 md:pl-12 pl-12 md:pl-12">
                             <span class="text-primary text-sm font-semibold">Dec 2023 — Mar 2024</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">Shopify Developer</h3>
-                            <p class="text-gray-400">Freelance · Self-employed</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">Shopify Developer</h3>
+                            <p class="text-gray-400 text-sm">Freelance · Self-employed</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:order-1 md:pr-12 md:text-right">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:order-1 md:pr-12 md:text-right">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Built Shopify stores using templates with custom HTML, CSS, and Liquid</li>
                                 <li class="flex items-start gap-2 md:flex-row-reverse"><span class="text-primary mt-1">→</span> Integrated third-party apps and optimized store performance for clients</li>
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-accent rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
 
                 <!-- Job 7 -->
-                <div class="relative mb-16 reveal-left">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div class="md:text-right md:pr-12">
+                <div class="relative mb-12 md:mb-16 reveal-left">
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+                        <div class="md:text-right md:pr-12 pl-12 md:pl-0">
                             <span class="text-primary text-sm font-semibold">May 2019 — Nov 2023</span>
-                            <h3 class="font-heading text-2xl font-bold mt-2">SMM Executive</h3>
-                            <p class="text-gray-400">Trax9 · Part-time · Remote · 4+ Years</p>
+                            <h3 class="font-heading text-xl md:text-2xl font-bold mt-2">SMM Executive</h3>
+                            <p class="text-gray-400 text-sm">Trax9 · Part-time · Remote · 4+ Years</p>
                         </div>
-                        <div class="bg-surface rounded-2xl p-6 md:pl-12">
+                        <div class="bg-surface rounded-2xl p-5 md:p-6 md:pl-12">
                             <ul class="space-y-3 text-gray-400 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Managed paid ad campaigns across Meta, Google, TikTok, and Snapchat over 4+ years</li>
                                 <li class="flex items-start gap-2"><span class="text-primary mt-1">→</span> Set up and managed Pixels, Conversion API, and Events Manager</li>
@@ -534,116 +601,116 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-dark hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 bg-primary rounded-full border-2 md:border-4 border-dark"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Notable Clients Section -->
-    <section id="clients" class="py-24 px-6 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto mb-16 text-center">
+    <section id="clients" class="py-16 md:py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto mb-12 md:mb-16 text-center">
             <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">Notable Clients</span>
-            <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 reveal">
+            <h2 class="font-heading text-3xl md:text-5xl font-bold mt-4 reveal">
                 Brands I've worked with.
             </h2>
         </div>
         <div class="overflow-hidden">
             <div class="marquee">
-                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
+                <div class="flex items-center gap-8 md:gap-12 px-6 whitespace-nowrap">
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Tranzax Vapors</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Tranzax Vapors</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Made In Korea</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Made In Korea</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Fragrantica</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Fragrantica</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nlight Co</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nlight Co</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">FitnFads</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">FitnFads</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">THijab</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">THijab</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Kurta Corner</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Kurta Corner</span>
                 </div>
-                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
+                <div class="flex items-center gap-8 md:gap-12 px-6 whitespace-nowrap">
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Tranzax Vapors</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Tranzax Vapors</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Made In Korea</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Made In Korea</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Fragrantica</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Fragrantica</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nlight Co</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nlight Co</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">FitnFads</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">FitnFads</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">THijab</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">THijab</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Kurta Corner</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Kurta Corner</span>
                 </div>
             </div>
             <div class="marquee marquee-reverse mt-4">
-                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Uzair Qasim</span>
+                <div class="flex items-center gap-8 md:gap-12 px-6 whitespace-nowrap">
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Uzair Qasim</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Anwar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Anwar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Dabs Glass</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Dabs Glass</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Vivid Journeys</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Vivid Journeys</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">TQS</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">TQS</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
                     <span class="text-gray-800">•</span>
                 </div>
-                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Uzair Qasim</span>
+                <div class="flex items-center gap-8 md:gap-12 px-6 whitespace-nowrap">
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Uzair Qasim</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Anwar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Anwar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Dabs Glass</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Dabs Glass</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Vivid Journeys</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Vivid Journeys</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">TQS</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">TQS</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Samyang Foods</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">VapeFlix</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">PuffBar</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Nuviqo Fitness</span>
                     <span class="text-gray-800">•</span>
-                    <span class="text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
+                    <span class="text-xl md:text-2xl font-heading font-bold text-gray-600 hover:text-primary transition-colors cursor-default">Wardah</span>
                     <span class="text-gray-800">•</span>
                 </div>
             </div>
@@ -651,43 +718,43 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="py-32 px-6 relative">
+    <section id="services" class="py-20 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20">
+            <div class="text-center mb-12 md:mb-20">
                 <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">Services</span>
-                <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mt-4 reveal">
                     What I can do for you.
                 </h2>
             </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">01</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">Performance Marketing</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">01</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">Performance Marketing</h3>
                     <p class="text-gray-400 text-sm">Full-funnel Meta, Google, TikTok and Snapchat ad campaigns — from pixel setup and audience strategy to ROAS optimization and scaling.</p>
                 </div>
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">02</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">Shopify Development</h3>
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">02</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">Shopify Development</h3>
                     <p class="text-gray-400 text-sm">Custom Shopify stores built with Liquid, HTML/CSS and third-party app integrations. Fast, conversion-optimized, and built to scale.</p>
                 </div>
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">03</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">SEO & Content Strategy</h3>
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">03</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">SEO & Content Strategy</h3>
                     <p class="text-gray-400 text-sm">On-page and technical SEO, AI-assisted content creation, and social media strategy that drives organic growth and brand visibility.</p>
                 </div>
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">04</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">AI Automation & Agent Setup</h3>
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">04</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">AI Automation & Agent Setup</h3>
                     <p class="text-gray-400 text-sm">n8n workflows, AI agent deployment with OpenClaw, Paperclip, and ElizaOS. Turn repetitive operations into autonomous systems.</p>
                 </div>
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">05</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">WhatsApp Bot & CRM</h3>
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">05</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">WhatsApp Bot & CRM</h3>
                     <p class="text-gray-400 text-sm">Automated WhatsApp bots for lead nurturing, CRM setup and management, and client communication pipelines that run 24/7.</p>
                 </div>
-                <div class="service-card bg-surface rounded-2xl p-8 reveal-scale">
-                    <span class="font-heading text-6xl font-bold text-gray-800">06</span>
-                    <h3 class="font-heading text-xl font-bold mt-4 mb-3">Funnel Building</h3>
+                <div class="service-card bg-surface rounded-2xl p-6 md:p-8 reveal">
+                    <span class="font-heading text-5xl md:text-6xl font-bold text-gray-800">06</span>
+                    <h3 class="font-heading text-lg md:text-xl font-bold mt-4 mb-3">Funnel Building</h3>
                     <p class="text-gray-400 text-sm">End-to-end funnel strategy and build — landing pages, lead magnets, ad creative, retargeting sequences, and conversion tracking.</p>
                 </div>
             </div>
@@ -695,23 +762,23 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-32 px-6 relative overflow-hidden">
+    <section id="contact" class="py-20 md:py-32 px-6 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
             <span class="text-primary text-sm font-semibold tracking-wider uppercase reveal">Contact</span>
-            <h2 class="font-heading text-4xl md:text-6xl font-bold mt-4 mb-6 reveal">
+            <h2 class="font-heading text-3xl md:text-6xl font-bold mt-4 mb-6 reveal">
                 Let's build<br><span class="gradient-text">something together.</span>
             </h2>
             <p class="text-gray-400 mb-12 reveal">Open to freelance projects, contracts, and long-term partnerships.</p>
             
             <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12 reveal">
-                <a href="mailto:abeermeer7979@gmail.com" class="flex items-center gap-3 px-8 py-4 bg-surface rounded-full hover:bg-surface-light transition-all group">
+                <a href="mailto:abeermeer7979@gmail.com" class="flex items-center gap-3 px-6 md:px-8 py-4 bg-surface rounded-full hover:bg-surface-light transition-all group">
                     <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    <span class="text-gray-300 group-hover:text-primary transition-colors">abeermeer7979@gmail.com</span>
+                    <span class="text-gray-300 group-hover:text-primary transition-colors text-sm md:text-base">abeermeer7979@gmail.com</span>
                 </a>
-                <a href="tel:+923124092886" class="flex items-center gap-3 px-8 py-4 bg-surface rounded-full hover:bg-surface-light transition-all group">
+                <a href="tel:+923124092886" class="flex items-center gap-3 px-6 md:px-8 py-4 bg-surface rounded-full hover:bg-surface-light transition-all group">
                     <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                    <span class="text-gray-300 group-hover:text-primary transition-colors">+92 312 4092886</span>
+                    <span class="text-gray-300 group-hover:text-primary transition-colors text-sm md:text-base">+92 312 4092886</span>
                 </a>
             </div>
             
@@ -788,6 +855,36 @@
         });
 
         // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            hamburgerBtn.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('hidden');
+            hamburgerBtn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', openMobileMenu);
+        mobileCloseBtn.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // ==========================================
         // SMOOTH SCROLL (LENIS)
         // ==========================================
         const lenis = new Lenis({
@@ -813,7 +910,9 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-            // Shapes
+            // Shapes - fewer on mobile for performance
+            const isMobile = window.innerWidth < 768;
+            const shapeCount = isMobile ? 8 : 15;
             const shapes = [];
             const geometries = [
                 new THREE.TorusGeometry(1, 0.4, 16, 100),
@@ -825,7 +924,7 @@
 
             const colors = [0x00d4ff, 0x7b2ff7, 0x00ff88];
 
-            for (let i = 0; i < 15; i++) {
+            for (let i = 0; i < shapeCount; i++) {
                 const geo = geometries[Math.floor(Math.random() * geometries.length)];
                 const mat = new THREE.MeshBasicMaterial({
                     color: colors[Math.floor(Math.random() * colors.length)],
@@ -889,14 +988,16 @@
             const container = document.getElementById('about-3d-container');
             const canvas = document.getElementById('about-canvas');
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / 400, 0.1, 1000);
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / (window.innerWidth < 768 ? 300 : 400), 0.1, 1000);
             const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-            renderer.setSize(container.clientWidth, 400);
+            const canvasHeight = window.innerWidth < 768 ? 300 : 400;
+            renderer.setSize(container.clientWidth, canvasHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
             // Network graph - nodes and connections
             const nodes = [];
-            const nodeCount = 20;
+            const isMobile = window.innerWidth < 768;
+            const nodeCount = isMobile ? 12 : 20;
             const nodeGeo = new THREE.SphereGeometry(0.15, 16, 16);
             const nodeMat = new THREE.MeshBasicMaterial({ color: 0x00d4ff });
             const secondaryMat = new THREE.MeshBasicMaterial({ color: 0x7b2ff7 });
@@ -974,9 +1075,10 @@
             animate();
 
             window.addEventListener('resize', () => {
-                camera.aspect = container.clientWidth / 400;
+                const h = window.innerWidth < 768 ? 300 : 400;
+                camera.aspect = container.clientWidth / h;
                 camera.updateProjectionMatrix();
-                renderer.setSize(container.clientWidth, 400);
+                renderer.setSize(container.clientWidth, h);
             });
         }
 
@@ -990,6 +1092,7 @@
             gsap.from('#hero-name', { opacity: 0, y: 50, duration: 1, delay: 0.2, ease: 'power3.out' });
             gsap.from('#hero-lastname', { opacity: 0, y: 50, duration: 1, delay: 0.4, ease: 'power3.out' });
             gsap.from('#hero .ai-badge', { opacity: 0, y: 20, duration: 0.8, delay: 0.1, ease: 'power3.out' });
+            gsap.from('#hero .ai-tagline-banner', { opacity: 0, y: 20, duration: 0.8, delay: 0.5, ease: 'power3.out' });
             gsap.from('#hero p', { opacity: 0, y: 30, duration: 0.8, stagger: 0.1, delay: 0.6, ease: 'power3.out' });
             gsap.from('#hero a', { opacity: 0, y: 20, duration: 0.6, stagger: 0.1, delay: 0.8, ease: 'power3.out' });
 
@@ -997,28 +1100,28 @@
             gsap.utils.toArray('.reveal').forEach(el => {
                 gsap.to(el, {
                     opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+                    scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
                 });
             });
 
             gsap.utils.toArray('.reveal-left').forEach(el => {
                 gsap.to(el, {
                     opacity: 1, x: 0, duration: 0.8, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+                    scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
                 });
             });
 
             gsap.utils.toArray('.reveal-right').forEach(el => {
                 gsap.to(el, {
                     opacity: 1, x: 0, duration: 0.8, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+                    scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
                 });
             });
 
             gsap.utils.toArray('.reveal-scale').forEach(el => {
                 gsap.to(el, {
                     opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+                    scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' }
                 });
             });
 
@@ -1027,15 +1130,14 @@
                 const target = parseInt(counter.dataset.target);
                 ScrollTrigger.create({
                     trigger: counter,
-                    start: 'top 85%',
+                    start: 'top 90%',
                     onEnter: () => {
-                        gsap.to(counter, {
-                            innerText: target,
+                        gsap.to({ val: 0 }, {
+                            val: target,
                             duration: 2,
                             ease: 'power2.out',
-                            snap: { innerText: 1 },
                             onUpdate: function() {
-                                counter.textContent = Math.round(parseFloat(counter.textContent)) + '+';
+                                counter.textContent = Math.round(this.targets()[0].val) + '+';
                             }
                         });
                     },
