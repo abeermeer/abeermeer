@@ -52,11 +52,4 @@ actually moves the needle, not where it looks good in a demo.
 | **[goethe-booking-bot](https://github.com/abeermeer/goethe-booking-bot)** | Automated Goethe-Institut exam booking bot — 5-step wizard, Telegram commander, proxy rotation | Python |
 | **[LeadForge](https://github.com/abeermeer/LeadForge)** | Lead-gen tool — AI email outreach, Google Maps scraping, Google Sheets export | Python |
 
-### GitHub Stats
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=abeermeer&show_icons=true&hide_border=true&count_private=true&theme=dark" alt="stats">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=abeermeer&layout=compact&hide_border=true&theme=dark" alt="top langs">
-</p>
-
 <p align="center"><sub>Let's build something that ships. 📬 <a href="mailto:abeermeer7979@gmail.com">abeermeer7979@gmail.com</a></sub></p>
